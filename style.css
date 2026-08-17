@@ -285,6 +285,36 @@ body {
     gap: 2rem;
 }
 
+.pause-button {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    width: 54px;
+    height: 54px;
+    border: 2px solid rgba(0, 243, 255, 0.6);
+    border-radius: 50%;
+    background: rgba(10, 10, 15, 0.85);
+    color: var(--neon-cyan);
+    font-size: 1rem;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 150;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
+    transition: all 0.3s ease;
+}
+
+.pause-button:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.7);
+}
+
+.pause-button:active {
+    transform: scale(0.98);
+}
+
 .hud-item {
     background: var(--bg-panel);
     backdrop-filter: blur(10px);
@@ -487,7 +517,8 @@ body {
 }
 
 
-/* Feedback Modal */
+/* Pause Modal */
+.pause-modal,
 .feedback-modal {
     position: fixed;
     top: 0;
@@ -504,11 +535,13 @@ body {
     transition: all 0.3s ease;
 }
 
+.pause-modal.visible,
 .feedback-modal.visible {
     opacity: 1;
     visibility: visible;
 }
 
+.pause-modal-content,
 .feedback-modal-content {
     background: var(--bg-panel);
     backdrop-filter: blur(20px);
@@ -537,12 +570,18 @@ body {
     }
 }
 
+.pause-modal-title,
 .feedback-modal-title {
     font-family: var(--font-title);
     font-size: 2.5rem;
     text-align: center;
     margin-bottom: 1.5rem;
     letter-spacing: 0.1em;
+}
+
+.pause-modal-title {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 20px var(--neon-cyan);
 }
 
 .feedback-modal-title.correct {

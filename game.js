@@ -25,6 +25,7 @@ const GAME_STATE = {
     MENU: 'menu',
     LEVEL_SELECT: 'level_select',
     PLAYING: 'playing',
+    PAUSED_MENU: 'paused_menu',
     PAUSED_FEEDBACK: 'paused_feedback',
     GAME_OVER: 'gameover'
 };
@@ -92,6 +93,14 @@ class Game {
         // Keyboard controls
         document.addEventListener('keydown', (e) => {
             this.keys[e.key] = true;
+            if (e.key === 'Escape') {
+                if (this.state === GAME_STATE.PLAYING) {
+                    this.togglePause();
+                } else if (this.state === GAME_STATE.PAUSED_MENU) {
+                    this.resumeGame();
+                }
+                return;
+            }
             if (this.state === GAME_STATE.PLAYING) {
                 if (e.key === 'ArrowLeft') this.player.moveLeft();
                 if (e.key === 'ArrowRight') this.player.moveRight();
@@ -143,6 +152,9 @@ class Game {
         document.getElementById('restartButton').addEventListener('click', () => this.startGame());
         document.getElementById('menuButton').addEventListener('click', () => this.showMenu());
         document.getElementById('continueButton').addEventListener('click', () => this.continueAfterFeedback());
+        document.getElementById('resumeButton').addEventListener('click', () => this.resumeGame());
+        document.getElementById('pauseMenuButton').addEventListener('click', () => this.showMenu());
+        document.getElementById('pauseButton').addEventListener('click', () => this.togglePause());
         document.getElementById('backMenuButton').addEventListener('click', () => this.showMenu());
         
         // LEVEL BUTTONS
@@ -307,6 +319,8 @@ class Game {
         this.showScreen('gameScreen');
         this.hideQuestionPanel();
         this.hideFeedbackModal();
+        this.hidePauseModal();
+        this.updatePauseButtonVisibility();
         this.updateUI();
         this.lastFrameTime = performance.now();
         this.music.stop();
@@ -319,14 +333,18 @@ class Game {
         this.music.stop();
         this.hideQuestionPanel();
         this.hideFeedbackModal();
+        this.hidePauseModal();
         this.selectedLevel = null;
         this.showScreen('startScreen');
+        this.updatePauseButtonVisibility();
         this.updateHighScoreDisplay();
     }
 
     showGameOver() {
         this.state = GAME_STATE.GAME_OVER;
         this.music.stop();
+        this.hidePauseModal();
+        this.updatePauseButtonVisibility();
         // Update high score
         if (this.score > this.highScore) {
             this.highScore = this.score;
@@ -369,7 +387,8 @@ class Game {
     showLevelScreen(){
 
     this.state = GAME_STATE.LEVEL_SELECT;
-
+    this.hidePauseModal();
+    this.updatePauseButtonVisibility();
     this.showScreen('levelScreen');
 
 }
@@ -387,6 +406,46 @@ class Game {
 
     hideQuestionPanel() {
         document.getElementById('questionDisplay').classList.remove('visible');
+    }
+
+    togglePause() {
+        if (this.state === GAME_STATE.PLAYING) {
+            this.state = GAME_STATE.PAUSED_MENU;
+            this.music.pause();
+            this.showPauseModal();
+            this.updatePauseButtonVisibility();
+            return;
+        }
+
+        if (this.state === GAME_STATE.PAUSED_MENU) {
+            this.resumeGame();
+        }
+    }
+
+    resumeGame() {
+        if (this.state !== GAME_STATE.PAUSED_MENU) return;
+
+        this.hidePauseModal();
+        this.state = GAME_STATE.PLAYING;
+        this.music.resume();
+        this.updatePauseButtonVisibility();
+        this.lastFrameTime = performance.now();
+        this.gameLoop();
+    }
+
+    showPauseModal() {
+        document.getElementById('pauseModal').classList.add('visible');
+    }
+
+    hidePauseModal() {
+        document.getElementById('pauseModal').classList.remove('visible');
+    }
+
+    updatePauseButtonVisibility() {
+        const pauseButton = document.getElementById('pauseButton');
+        if (!pauseButton) return;
+        const shouldShow = this.state === GAME_STATE.PLAYING || this.state === GAME_STATE.PAUSED_MENU;
+        pauseButton.style.display = shouldShow ? 'flex' : 'none';
     }
 
     showFeedbackModal(correct, userAnswer, correctAnswer) {

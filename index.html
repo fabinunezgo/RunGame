@@ -100,6 +100,10 @@
             </div>
         </div>
 
+        <button id="pauseButton" class="pause-button" aria-label="Pausar juego" title="Pausar juego">
+            ❚❚
+        </button>
+
         <!-- Question Display -->
         <div id="questionDisplay" class="question-panel">
             <div class="timer-display">
@@ -131,6 +135,15 @@
             <h3 id="feedbackTitle" class="feedback-modal-title">¡CORRECTO!</h3>
             <div id="feedbackText" class="feedback-modal-text"></div>
             <button id="continueButton" class="btn-primary">CONTINUAR</button>
+        </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="pauseModal" class="pause-modal">
+        <div class="pause-modal-content">
+            <h3 class="pause-modal-title">JUEGO PAUSADO</h3>
+            <button id="resumeButton" class="btn-primary">SEGUIR JUGANDO</button>
+            <button id="pauseMenuButton" class="btn-secondary">VOLVER AL MENÚ</button>
         </div>
     </div>
 
