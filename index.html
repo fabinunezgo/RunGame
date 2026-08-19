@@ -10,6 +10,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -21,14 +23,14 @@
     <div id="startScreen" class="screen active">
         <div class="title-container">
             <h1 class="game-title">
-                <span class="title-run">RUN</span>
+                <span class="title-run">MATH RUNNER</span>
             </h1>
             <p class="subtitle">Corre. Aprende. Sobrevive.</p>
         </div>
 
         <div class="menu-panel">
             <button id="startButton" class="btn-primary">
-                <span class="btn-icon">▶</span>
+                <span class="material-symbols-outlined">play_arrow</span>
                 INICIAR JUEGO
             </button>
 
@@ -67,19 +69,23 @@
         </div>
 
         <button class="btn-primary level-btn" data-level="escuela">
-            📘 Escuela
+            <span class="material-symbols-outlined">school</span>
+            Escuela
         </button>
 
         <button class="btn-primary level-btn" data-level="colegio">
-            📙 Colegio
+            <span class="material-symbols-outlined">menu_book</span>
+            Colegio
         </button>
 
         <button class="btn-primary level-btn" data-level="universidad">
-            🎓 Universidad
+            <span class="material-symbols-outlined">workspace_premium</span>
+            Universidad
         </button>
 
         <button id="backMenuButton" class="btn-secondary">
-            ⬅ Volver al menú
+            <span class="material-symbols-outlined">arrow_back</span>
+            Volver al menú
         </button>
 
     </div>
@@ -101,7 +107,7 @@
         </div>
 
         <button id="pauseButton" class="pause-button" aria-label="Pausar juego" title="Pausar juego">
-            ❚❚
+            <span class="material-symbols-outlined">pause</span>
         </button>
 
         <!-- Question Display -->
@@ -142,8 +148,14 @@
     <div id="pauseModal" class="pause-modal">
         <div class="pause-modal-content">
             <h3 class="pause-modal-title">JUEGO PAUSADO</h3>
-            <button id="resumeButton" class="btn-primary">SEGUIR JUGANDO</button>
-            <button id="pauseMenuButton" class="btn-secondary">VOLVER AL MENÚ</button>
+            <button id="resumeButton" class="btn-primary">
+                <span class="material-symbols-outlined">play_arrow</span>
+                SEGUIR JUGANDO
+            </button>
+            <button id="pauseMenuButton" class="btn-secondary">
+                <span class="material-symbols-outlined">home</span>
+                VOLVER AL MENÚ
+            </button>
         </div>
     </div>
 
@@ -186,11 +198,12 @@
             </div>
 
             <button id="restartButton" class="btn-primary">
-                <span class="btn-icon">↻</span>
+                <span class="material-symbols-outlined">restart_alt</span>
                 JUGAR DE NUEVO
             </button>
 
             <button id="menuButton" class="btn-secondary">
+                <span class="material-symbols-outlined">home</span>
                 MENÚ PRINCIPAL
             </button>
         </div>
