@@ -48,7 +48,6 @@ class Game {
         this.score = 0;
         this.speed = CONFIG.INITIAL_SPEED;
         this.lives = CONFIG.INITIAL_LIVES;
-        this.highScore = this.loadHighScore();
         this.questions = [];
         this.currentQuestion = null;
         this.player = null;
@@ -74,7 +73,6 @@ class Game {
         this.setupCanvas();
         this.setupEventListeners();
         this.loadQuestions();
-        this.updateHighScoreDisplay();
         
     }
     
@@ -246,26 +244,11 @@ class Game {
         localStorage.setItem('vectorVelocityHighScore', this.highScore.toString());
     }
 
-    updateHighScoreDisplay() {
-        document.getElementById('highScoreDisplay').textContent = this.highScore;
-    }
-
     getQuestionsForLevel(level = null) {
         const levelToUse = level || this.selectedLevel;
         if (!levelToUse) return this.questions;
 
-        const filteredQuestions = this.questions.filter(question => {
-            return question.nivel === levelToUse ||
-                question.level === levelToUse ||
-                question.categoria === levelToUse;
-        });
-
-        if (filteredQuestions.length === 0) {
-            console.warn(`No se encontraron preguntas para el nivel "${levelToUse}". Se usarán todas las preguntas disponibles como respaldo.`);
-            return this.questions;
-        }
-
-        return filteredQuestions;
+        return this.questions.filter(question => question.nivel === levelToUse);
     }
 
     prepareQuestionQueue(level = null) {
@@ -337,7 +320,6 @@ class Game {
         this.selectedLevel = null;
         this.showScreen('startScreen');
         this.updatePauseButtonVisibility();
-        this.updateHighScoreDisplay();
     }
 
     showGameOver() {
@@ -483,23 +465,16 @@ class Game {
 
     continueAfterFeedback() {
         this.hideFeedbackModal();
-
-        if (this.lives <= 0) {
-            this.state = GAME_STATE.GAME_OVER;
-            this.showGameOver();
-        } else {
-            // Continue to next obstacle phase
-            this.state = GAME_STATE.PLAYING;
-            this.switchToObstaclePhase();
-            // Resume music and restart game loop
-            this.music.resume();
-            this.lastFrameTime = performance.now();
-            this.gameLoop();
-        }
+        this.state = GAME_STATE.PLAYING;
+        this.switchToObstaclePhase();
+        this.music.resume();
+        this.lastFrameTime = performance.now();
+        this.gameLoop();
     }
 
     switchToObstaclePhase() {
         this.phase = GAME_PHASE.OBSTACLE;
+        this.speed = CONFIG.INITIAL_SPEED;
         this.phaseTimer = 0;
         this.obstacles = [];
         this.hideQuestionPanel();
@@ -511,6 +486,7 @@ class Game {
         this.phase = GAME_PHASE.QUESTION;
         this.phaseTimer = 0;
         this.questionTimer = CONFIG.QUESTION_TIME;
+        this.speed = 0;
         this.obstacles = [];
         this.currentQuestion = this.getRandomQuestion();
         this.selectedAnswer = null;
@@ -564,50 +540,14 @@ class Game {
     }
 
     spawnHeartPickup() {
-        // Find safe lane to spawn heart
-        const occupiedLanes = new Set();
-        this.obstacles.forEach(obs => {
-            if (obs.y < 200) occupiedLanes.add(obs.lane);
-        });
-
-        const availableLanes = [];
-        for (let i = 0; i < CONFIG.LANES; i++) {
-            if (!occupiedLanes.has(i)) availableLanes.push(i);
-        }
-
-        if (availableLanes.length > 0) {
-            const randomIndex = Math.floor(Math.random() * availableLanes.length);
-            const lane = availableLanes[randomIndex];
-            this.obstacles.push(new HeartPickup(this, lane));
-        }
+        // Heart pickups are disabled until the lives sprint.
     }
 
     handleHeartCollision() {
-        if (this.lives < CONFIG.INITIAL_LIVES) {
-            this.lives++;
-            this.updateUI();
-
-            // Visual feedback - quick green flash on canvas
-            const originalFill = this.ctx.fillStyle;
-            this.ctx.fillStyle = 'rgba(0, 255, 0, 0.3)';
-            this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
-            this.ctx.fillStyle = originalFill;
-        }
+        // Heart pickups are disabled until the lives sprint.
     }
 
     updateUI() {
-        document.getElementById('scoreDisplay').textContent = this.score;
-
-        // Update lives
-        const livesContainer = document.getElementById('livesDisplay');
-        livesContainer.innerHTML = '';
-        for (let i = 0; i < CONFIG.INITIAL_LIVES; i++) {
-            const heart = document.createElement('span');
-            heart.className = 'heart';
-            heart.textContent = i < this.lives ? '❤️' : '🖤';
-            livesContainer.appendChild(heart);
-        }
-
         // Update question and timer
         if (this.phase === GAME_PHASE.QUESTION && this.currentQuestion) {
             document.getElementById('questionText').textContent = this.currentQuestion.pregunta;
@@ -630,23 +570,8 @@ class Game {
     }
 
     handleCorrectAnswer() {
-        this.score += CONFIG.POINTS_PER_CORRECT;
-        this.correctAnswers++;
-        this.totalQuestionsAnswered++;
-
-        // Increase speed gradually on every correct answer
-        this.speed = Math.min(this.speed + CONFIG.SPEED_INCREMENT, CONFIG.MAX_SPEED);
-
         const userAnswer = this.currentQuestion.opciones[this.selectedAnswer];
         const correctAnswer = this.currentQuestion.opciones[this.currentQuestion.respuesta_correcta_index];
-
-        this.answeredQuestions.push({
-            question: this.currentQuestion.pregunta,
-            userAnswer: userAnswer,
-            correctAnswer: correctAnswer,
-            correct: true,
-            feedback: this.currentQuestion.feedback
-        });
 
         this.state = GAME_STATE.PAUSED_FEEDBACK;
         this.showFeedbackModal(true, userAnswer, correctAnswer);
@@ -655,19 +580,8 @@ class Game {
 
     handleTimeoutAnswer() {
         if (navigator.vibrate) navigator.vibrate(500); // Vibrate 500ms on timeout
-        this.lives--;
-        this.incorrectAnswers++;
-        this.totalQuestionsAnswered++;
 
         const correctAnswer = this.currentQuestion.opciones[this.currentQuestion.respuesta_correcta_index];
-
-        this.answeredQuestions.push({
-            question: this.currentQuestion.pregunta,
-            userAnswer: "Tiempo agotado",
-            correctAnswer: correctAnswer,
-            correct: false,
-            feedback: this.currentQuestion.feedback
-        });
 
         this.state = GAME_STATE.PAUSED_FEEDBACK;
         this.showFeedbackModal(false, "Tiempo agotado", correctAnswer);
@@ -676,20 +590,9 @@ class Game {
 
     handleIncorrectAnswer() {
         if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 100]); // Error pattern vibration
-        this.lives--;
-        this.incorrectAnswers++;
-        this.totalQuestionsAnswered++;
 
         const userAnswer = this.selectedAnswer !== null ? this.currentQuestion.opciones[this.selectedAnswer] : "Sin respuesta";
         const correctAnswer = this.currentQuestion.opciones[this.currentQuestion.respuesta_correcta_index];
-
-        this.answeredQuestions.push({
-            question: this.currentQuestion.pregunta,
-            userAnswer: userAnswer,
-            correctAnswer: correctAnswer,
-            correct: false,
-            feedback: this.currentQuestion.feedback
-        });
 
         this.state = GAME_STATE.PAUSED_FEEDBACK;
         this.showFeedbackModal(false, userAnswer, correctAnswer);
@@ -698,12 +601,7 @@ class Game {
 
     handleObstacleCollision() {
         if (navigator.vibrate) navigator.vibrate(200); // Short vibration on impact
-        this.lives--;
-        this.updateUI();
-
-        if (this.lives <= 0) {
-            this.showGameOver();
-        }
+        this.switchToObstaclePhase();
     }
 
     checkObstacleCollision(obstacle) {
@@ -732,21 +630,16 @@ class Game {
         const dt = deltaTime / 1000; // Convert to seconds
         // speedMult normalizes movement to 60fps equivalent
         const speedMult = deltaTime / 16.67;
-        this.distance += this.speed * speedMult;
         this.player.update(speedMult);
 
         if (this.phase === GAME_PHASE.OBSTACLE) {
             // Obstacle phase
             this.phaseTimer += dt;
+            this.distance += this.speed * speedMult;
 
             // Spawn obstacles randomly (reduced frequency)
             if (Math.random() < 0.01) { // 1% chance per frame
                 this.spawnRandomObstacle();
-            }
-
-            // Spawn heart pickups casually if lives <= 3
-            if (this.lives <= 3 && Math.random() < 0.0003) { // 0.03% chance per frame (roughly every 50-60 seconds)
-                this.spawnHeartPickup();
             }
 
             // Update obstacles
@@ -765,15 +658,11 @@ class Game {
                         return;
                     }
                 } else if (obstacle instanceof HeartPickup) {
-                    if (this.checkObstacleCollision(obstacle)) {
-                        this.handleHeartCollision();
-                        this.obstacles.splice(i, 1);
-                        continue;
-                    }
-                } else if (this.checkObstacleCollision(obstacle)) {
-                    this.handleObstacleCollision();
                     this.obstacles.splice(i, 1);
                     continue;
+                } else if (this.checkObstacleCollision(obstacle)) {
+                    this.handleObstacleCollision();
+                    return;
                 }
 
                 if (obstacle.y > this.canvas.height + 100) {
