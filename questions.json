@@ -119,6 +119,246 @@
       "opciones": ["x²", "2x²", "x"],
       "respuesta_correcta_index": 0,
       "feedback": "La integral de 2x es x² + C."
+    },
+    {
+      "id": 16,
+      "nivel": "escuela",
+      "pregunta": "¿Cuánto es 45 + 27?",
+      "opciones": ["62", "72", "82"],
+      "respuesta_correcta_index": 1,
+      "feedback": "45 + 27 = 72."
+    },
+    {
+      "id": 17,
+      "nivel": "escuela",
+      "pregunta": "¿Cuánto es 6 × 8?",
+      "opciones": ["42", "48", "54"],
+      "respuesta_correcta_index": 1,
+      "feedback": "6 × 8 = 48."
+    },
+    {
+      "id": 18,
+      "nivel": "escuela",
+      "pregunta": "¿Cuánto es 100 - 36?",
+      "opciones": ["54", "64", "74"],
+      "respuesta_correcta_index": 1,
+      "feedback": "100 - 36 = 64."
+    },
+    {
+      "id": 19,
+      "nivel": "escuela",
+      "pregunta": "¿Cuánto es 24 ÷ 6?",
+      "opciones": ["3", "4", "5"],
+      "respuesta_correcta_index": 1,
+      "feedback": "24 ÷ 6 = 4."
+    },
+    {
+      "id": 20,
+      "nivel": "escuela",
+      "pregunta": "¿Cuántos lados tiene un hexágono?",
+      "opciones": ["5", "6", "8"],
+      "respuesta_correcta_index": 1,
+      "feedback": "Un hexágono tiene 6 lados."
+    },
+    {
+      "id": 21,
+      "nivel": "escuela",
+      "pregunta": "¿Cuál es el doble de 14?",
+      "opciones": ["24", "28", "32"],
+      "respuesta_correcta_index": 1,
+      "feedback": "El doble de 14 es 28."
+    },
+    {
+      "id": 22,
+      "nivel": "escuela",
+      "pregunta": "¿Qué fracción representa la mitad?",
+      "opciones": ["1/2", "1/3", "2/3"],
+      "respuesta_correcta_index": 0,
+      "feedback": "La mitad se representa con la fracción 1/2."
+    },
+    {
+      "id": 23,
+      "nivel": "escuela",
+      "pregunta": "¿Cuántos minutos hay en una hora?",
+      "opciones": ["30", "60", "90"],
+      "respuesta_correcta_index": 1,
+      "feedback": "Una hora tiene 60 minutos."
+    },
+    {
+      "id": 24,
+      "nivel": "escuela",
+      "pregunta": "¿Cuál es el perímetro de un cuadrado de lado 5 cm?",
+      "opciones": ["10 cm", "20 cm", "25 cm"],
+      "respuesta_correcta_index": 1,
+      "feedback": "El perímetro es 4 × 5 = 20 cm."
+    },
+    {
+      "id": 25,
+      "nivel": "escuela",
+      "pregunta": "¿Qué número falta: 5, 10, 15, ?",
+      "opciones": ["18", "20", "25"],
+      "respuesta_correcta_index": 1,
+      "feedback": "La secuencia aumenta de 5 en 5, así que sigue el 20."
+    },
+    {
+      "id": 26,
+      "nivel": "colegio",
+      "pregunta": "Resuelve: 3² + 4²",
+      "opciones": ["12", "25", "49"],
+      "respuesta_correcta_index": 1,
+      "feedback": "3² + 4² = 9 + 16 = 25."
+    },
+    {
+      "id": 27,
+      "nivel": "colegio",
+      "pregunta": "¿Cuál es el 20% de 150?",
+      "opciones": ["20", "30", "35"],
+      "respuesta_correcta_index": 1,
+      "feedback": "El 20% de 150 es 0,2 × 150 = 30."
+    },
+    {
+      "id": 28,
+      "nivel": "colegio",
+      "pregunta": "Resuelve: 2x - 6 = 10",
+      "opciones": ["6", "8", "10"],
+      "respuesta_correcta_index": 1,
+      "feedback": "2x = 16, entonces x = 8."
+    },
+    {
+      "id": 29,
+      "nivel": "colegio",
+      "pregunta": "¿Cuál es la raíz cuadrada de 144?",
+      "opciones": ["10", "12", "14"],
+      "respuesta_correcta_index": 1,
+      "feedback": "12 × 12 = 144, por lo tanto la raíz es 12."
+    },
+    {
+      "id": 30,
+      "nivel": "colegio",
+      "pregunta": "¿Cuál es el área de un rectángulo de 8 cm por 3 cm?",
+      "opciones": ["11 cm²", "24 cm²", "28 cm²"],
+      "respuesta_correcta_index": 1,
+      "feedback": "El área es base × altura = 8 × 3 = 24 cm²."
+    },
+    {
+      "id": 31,
+      "nivel": "colegio",
+      "pregunta": "Simplifica la fracción 18/24.",
+      "opciones": ["2/3", "3/4", "4/5"],
+      "respuesta_correcta_index": 1,
+      "feedback": "Al dividir numerador y denominador por 6, 18/24 = 3/4."
+    },
+    {
+      "id": 32,
+      "nivel": "colegio",
+      "pregunta": "¿Cuál es el resultado de 2(5 + 7) - 4?",
+      "opciones": ["18", "20", "24"],
+      "respuesta_correcta_index": 1,
+      "feedback": "2(5 + 7) - 4 = 2 × 12 - 4 = 20."
+    },
+    {
+      "id": 33,
+      "nivel": "colegio",
+      "pregunta": "¿Cuál es la pendiente de la recta y = 3x + 2?",
+      "opciones": ["2", "3", "5"],
+      "respuesta_correcta_index": 1,
+      "feedback": "En y = mx + b, la pendiente es m = 3."
+    },
+    {
+      "id": 34,
+      "nivel": "colegio",
+      "pregunta": "¿Cuánto es 2⁵?",
+      "opciones": ["16", "32", "64"],
+      "respuesta_correcta_index": 1,
+      "feedback": "2⁵ = 2 × 2 × 2 × 2 × 2 = 32."
+    },
+    {
+      "id": 35,
+      "nivel": "colegio",
+      "pregunta": "Si un triángulo tiene ángulos de 50° y 60°, ¿cuánto mide el tercero?",
+      "opciones": ["70°", "80°", "90°"],
+      "respuesta_correcta_index": 0,
+      "feedback": "La suma de los ángulos es 180°, entonces 180° - 50° - 60° = 70°."
+    },
+    {
+      "id": 36,
+      "nivel": "universidad",
+      "pregunta": "¿Cuál es la integral de 3x² dx?",
+      "opciones": ["x³ + C", "3x³ + C", "x² + C"],
+      "respuesta_correcta_index": 0,
+      "feedback": "La integral de 3x² es x³ + C."
+    },
+    {
+      "id": 37,
+      "nivel": "universidad",
+      "pregunta": "¿Cuál es la derivada de sen(x)?",
+      "opciones": ["sen(x)", "cos(x)", "-cos(x)"],
+      "respuesta_correcta_index": 1,
+      "feedback": "La derivada de sen(x) es cos(x)."
+    },
+    {
+      "id": 38,
+      "nivel": "universidad",
+      "pregunta": "Resuelve el sistema: x + y = 7, x - y = 1.",
+      "opciones": ["x = 3, y = 4", "x = 4, y = 3", "x = 5, y = 2"],
+      "respuesta_correcta_index": 1,
+      "feedback": "Al sumar las ecuaciones, 2x = 8, por lo tanto x = 4 e y = 3."
+    },
+    {
+      "id": 39,
+      "nivel": "universidad",
+      "pregunta": "¿Cuál es el determinante de la matriz [[2, 1], [3, 4]]?",
+      "opciones": ["5", "8", "11"],
+      "respuesta_correcta_index": 0,
+      "feedback": "El determinante es 2 × 4 - 1 × 3 = 5."
+    },
+    {
+      "id": 40,
+      "nivel": "universidad",
+      "pregunta": "¿Cuál es el límite de (x² - 1)/(x - 1) cuando x tiende a 1?",
+      "opciones": ["0", "1", "2"],
+      "respuesta_correcta_index": 2,
+      "feedback": "Factorizando, (x² - 1)/(x - 1) = x + 1; al evaluar x = 1 se obtiene 2."
+    },
+    {
+      "id": 41,
+      "nivel": "universidad",
+      "pregunta": "¿Cuál es la probabilidad de obtener cara al lanzar una moneda equilibrada?",
+      "opciones": ["1/4", "1/2", "1"],
+      "respuesta_correcta_index": 1,
+      "feedback": "Una moneda equilibrada tiene dos resultados posibles, así que P(cara) = 1/2."
+    },
+    {
+      "id": 42,
+      "nivel": "universidad",
+      "pregunta": "¿Cuál es el valor de i² en los números complejos?",
+      "opciones": ["-1", "0", "1"],
+      "respuesta_correcta_index": 0,
+      "feedback": "Por definición, la unidad imaginaria cumple i² = -1."
+    },
+    {
+      "id": 43,
+      "nivel": "universidad",
+      "pregunta": "¿Cuál es el producto punto de (1, 2) y (3, 4)?",
+      "opciones": ["7", "10", "11"],
+      "respuesta_correcta_index": 2,
+      "feedback": "El producto punto es 1 × 3 + 2 × 4 = 11."
+    },
+    {
+      "id": 44,
+      "nivel": "universidad",
+      "pregunta": "¿Cuál es la solución positiva de x² - 9 = 0?",
+      "opciones": ["-3", "3", "9"],
+      "respuesta_correcta_index": 1,
+      "feedback": "x² = 9, por lo tanto la solución positiva es x = 3."
+    },
+    {
+      "id": 45,
+      "nivel": "universidad",
+      "pregunta": "¿Cuál es la suma de la serie geométrica 1 + 1/2 + 1/4 + ...?",
+      "opciones": ["1", "2", "4"],
+      "respuesta_correcta_index": 1,
+      "feedback": "La serie converge a 1/(1 - 1/2) = 2."
     }
   ]
 }
