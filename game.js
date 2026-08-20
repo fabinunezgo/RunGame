@@ -74,7 +74,6 @@ class Game {
         this.setupCanvas();
         this.setupEventListeners();
         this.loadQuestions();
-        this.updateHighScoreDisplay();
         
     }
     
@@ -90,62 +89,14 @@ class Game {
     }
 
     setupEventListeners() {
-        // Keyboard controls
+        // Keyboard controls are intentionally disabled for Sprint 1.
         document.addEventListener('keydown', (e) => {
             this.keys[e.key] = true;
-            if (e.key === 'Escape') {
-                if (this.state === GAME_STATE.PLAYING) {
-                    this.togglePause();
-                } else if (this.state === GAME_STATE.PAUSED_MENU) {
-                    this.resumeGame();
-                }
-                return;
-            }
-            if (this.state === GAME_STATE.PLAYING) {
-                if (e.key === 'ArrowLeft') this.player.moveLeft();
-                if (e.key === 'ArrowRight') this.player.moveRight();
-            }
         });
 
         document.addEventListener('keyup', (e) => {
             this.keys[e.key] = false;
         });
-
-        // Swipe controls (Subway Surfers style) - prevent double tap acceleration
-        let touchStartX = 0;
-        let touchStartY = 0;
-        let touchStartTime = 0;
-        const SWIPE_THRESHOLD = 30; // min pixels to count as a swipe
-
-        this.canvas.addEventListener('touchstart', (e) => {
-            e.preventDefault(); // prevent double-tap zoom
-            touchStartX = e.touches[0].clientX;
-            touchStartY = e.touches[0].clientY;
-            touchStartTime = Date.now();
-        }, { passive: false });
-
-        this.canvas.addEventListener('touchend', (e) => {
-            e.preventDefault();
-            if (this.state !== GAME_STATE.PLAYING || this.phase !== GAME_PHASE.OBSTACLE) return;
-            const dx = e.changedTouches[0].clientX - touchStartX;
-            const dy = e.changedTouches[0].clientY - touchStartY;
-            const elapsed = Date.now() - touchStartTime;
-            // Only count as swipe if horizontal movement dominates and fast enough
-            if (Math.abs(dx) > SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) && elapsed < 400) {
-                if (dx < 0) {
-                    this.player.moveLeft();
-                } else {
-                    this.player.moveRight();
-                }
-            }
-        }, { passive: false });
-
-        // Prevent page scroll while playing (avoids deltaTime spikes)
-        document.addEventListener('touchmove', (e) => {
-            if (this.state === GAME_STATE.PLAYING) {
-                e.preventDefault();
-            }
-        }, { passive: false });
 
         // UI Buttons
         document.getElementById('startButton').addEventListener('click', () => this.showLevelScreen());
@@ -154,7 +105,6 @@ class Game {
         document.getElementById('continueButton').addEventListener('click', () => this.continueAfterFeedback());
         document.getElementById('resumeButton').addEventListener('click', () => this.resumeGame());
         document.getElementById('pauseMenuButton').addEventListener('click', () => this.showMenu());
-        document.getElementById('pauseButton').addEventListener('click', () => this.togglePause());
         document.getElementById('backMenuButton').addEventListener('click', () => this.showMenu());
         
         // LEVEL BUTTONS
@@ -288,16 +238,11 @@ class Game {
     }
 
     startGame(level = null) {
-        if (!this.questionsLoaded && this.questions.length === 0) {
-            this.pendingLevelSelection = level;
-            return;
-        }
-        
         this.state = GAME_STATE.PLAYING;
         this.selectedLevel = level ?? this.selectedLevel;
         this.phase = GAME_PHASE.OBSTACLE;
         this.score = 0;
-        this.speed = CONFIG.INITIAL_SPEED;
+        this.speed = 0;
         this.lives = CONFIG.INITIAL_LIVES;
         this.distance = 0;
         this.obstacles = [];
@@ -315,7 +260,6 @@ class Game {
         this.player = new Player(this);
         this.currentQuestion = null;
 
-        this.prepareQuestionQueue(this.selectedLevel);
         this.showScreen('gameScreen');
         this.hideQuestionPanel();
         this.hideFeedbackModal();
@@ -337,7 +281,6 @@ class Game {
         this.selectedLevel = null;
         this.showScreen('startScreen');
         this.updatePauseButtonVisibility();
-        this.updateHighScoreDisplay();
     }
 
     showGameOver() {
@@ -444,8 +387,7 @@ class Game {
     updatePauseButtonVisibility() {
         const pauseButton = document.getElementById('pauseButton');
         if (!pauseButton) return;
-        const shouldShow = this.state === GAME_STATE.PLAYING || this.state === GAME_STATE.PAUSED_MENU;
-        pauseButton.style.display = shouldShow ? 'flex' : 'none';
+        pauseButton.style.display = 'none';
     }
 
     showFeedbackModal(correct, userAnswer, correctAnswer) {
@@ -596,18 +538,6 @@ class Game {
     }
 
     updateUI() {
-        document.getElementById('scoreDisplay').textContent = this.score;
-
-        // Update lives
-        const livesContainer = document.getElementById('livesDisplay');
-        livesContainer.innerHTML = '';
-        for (let i = 0; i < CONFIG.INITIAL_LIVES; i++) {
-            const heart = document.createElement('span');
-            heart.className = 'heart';
-            heart.textContent = i < this.lives ? '❤️' : '🖤';
-            livesContainer.appendChild(heart);
-        }
-
         // Update question and timer
         if (this.phase === GAME_PHASE.QUESTION && this.currentQuestion) {
             document.getElementById('questionText').textContent = this.currentQuestion.pregunta;
@@ -623,10 +553,6 @@ class Game {
             });
         }
 
-        // Update lane indicators
-        document.querySelectorAll('.lane-indicator').forEach((indicator, index) => {
-            indicator.classList.toggle('active', index === this.player.currentLane);
-        });
     }
 
     handleCorrectAnswer() {
@@ -727,77 +653,7 @@ class Game {
     }
 
     update(deltaTime) {
-        if (this.state !== GAME_STATE.PLAYING) return;
-
-        const dt = deltaTime / 1000; // Convert to seconds
-        // speedMult normalizes movement to 60fps equivalent
-        const speedMult = deltaTime / 16.67;
-        this.distance += this.speed * speedMult;
-        this.player.update(speedMult);
-
-        if (this.phase === GAME_PHASE.OBSTACLE) {
-            // Obstacle phase
-            this.phaseTimer += dt;
-
-            // Spawn obstacles randomly (reduced frequency)
-            if (Math.random() < 0.01) { // 1% chance per frame
-                this.spawnRandomObstacle();
-            }
-
-            // Spawn heart pickups casually if lives <= 3
-            if (this.lives <= 3 && Math.random() < 0.0003) { // 0.03% chance per frame (roughly every 50-60 seconds)
-                this.spawnHeartPickup();
-            }
-
-            // Update obstacles
-            for (let i = this.obstacles.length - 1; i >= 0; i--) {
-                const obstacle = this.obstacles[i];
-                obstacle.update(deltaTime);
-
-                // Check collision
-                if (obstacle instanceof QuestionPreview) {
-                    // Check if player touches the ??? obstacle
-                    if (this.checkObstacleCollision(obstacle)) {
-                        // Remove all ??? obstacles
-                        this.obstacles = this.obstacles.filter(obs => !(obs instanceof QuestionPreview));
-                        // Trigger question immediately
-                        this.switchToQuestionPhase();
-                        return;
-                    }
-                } else if (obstacle instanceof HeartPickup) {
-                    if (this.checkObstacleCollision(obstacle)) {
-                        this.handleHeartCollision();
-                        this.obstacles.splice(i, 1);
-                        continue;
-                    }
-                } else if (this.checkObstacleCollision(obstacle)) {
-                    this.handleObstacleCollision();
-                    this.obstacles.splice(i, 1);
-                    continue;
-                }
-
-                if (obstacle.y > this.canvas.height + 100) {
-                    this.obstacles.splice(i, 1);
-                }
-            } // End of obstacles loop
-
-            // Switch to question phase after duration
-            if (this.phaseTimer >= CONFIG.OBSTACLE_PHASE_DURATION) {
-                this.showQuestionPreview();
-            }
-
-        } else if (this.phase === GAME_PHASE.QUESTION) {
-            // Question phase
-            this.questionTimer -= dt;
-            this.updateUI();
-
-            // Time's up - evaluate answer (only if not already answered)
-            if (this.questionTimer <= 0 && !this.answerLocked) {
-                // No answer selected - mark as incorrect with timeout message
-                this.answerLocked = true;
-                this.handleTimeoutAnswer();
-            }
-        }
+        // Sprint 1 keeps the player, distance, timers, obstacles and collisions static.
     }
 
     draw() {

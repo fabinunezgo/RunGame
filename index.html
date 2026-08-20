@@ -34,11 +34,6 @@
                 INICIAR JUEGO
             </button>
 
-            <div class="high-score-display">
-                <div class="score-label">RÉCORD MÁXIMO</div>
-                <div id="highScoreDisplay" class="score-value">0</div>
-            </div>
-
             <div class="instructions">
                 <h3>CÓMO JUGAR</h3>
                 <p>🎯 Responde preguntas matematicas</p>
@@ -94,18 +89,6 @@
 
     <!-- Game Screen -->
     <div id="gameScreen" class="screen">
-        <!-- HUD -->
-        <div class="hud">
-            <div class="hud-item">
-                <span class="hud-label">PUNTOS</span>
-                <span id="scoreDisplay" class="hud-value">0</span>
-            </div>
-            <div class="hud-item">
-                <span class="hud-label">VIDAS</span>
-                <div id="livesDisplay" class="lives-container"></div>
-            </div>
-        </div>
-
         <button id="pauseButton" class="pause-button" aria-label="Pausar juego" title="Pausar juego">
             <span class="material-symbols-outlined">pause</span>
         </button>
@@ -127,12 +110,6 @@
         <!-- Canvas -->
         <canvas id="gameCanvas"></canvas>
 
-        <!-- Lane Indicators -->
-        <div class="lane-indicators">
-            <div class="lane-indicator" data-lane="0"></div>
-            <div class="lane-indicator" data-lane="1"></div>
-            <div class="lane-indicator" data-lane="2"></div>
-        </div>
     </div>
 
     <!-- Feedback Modal -->
