@@ -365,23 +365,7 @@ class Game {
     }
 
     displayAnsweredQuestions() {
-        const container = document.getElementById('answeredQuestionsList');
-        container.innerHTML = '';
-
-        this.answeredQuestions.forEach((qa, index) => {
-            const div = document.createElement('div');
-            div.className = `question-review ${qa.correct ? 'correct' : 'incorrect'}`;
-            div.innerHTML = `
-                <div class="review-number">${index + 1}</div>
-                <div class="review-content">
-                    <div class="review-question">${qa.question}</div>
-                    <div class="review-answer">Tu respuesta: ${qa.userAnswer} ${qa.correct ? '✓' : '✗'}</div>
-                    ${!qa.correct ? `<div class="review-correct">Correcta: ${qa.correctAnswer}</div>` : ''}
-                    <div class="review-feedback">${qa.feedback}</div>
-                </div>
-            `;
-            container.appendChild(div);
-        });
+            // Question history is reserved for Sprint 4.
     }
 
     showLevelScreen(){
@@ -640,14 +624,6 @@ class Game {
         const userAnswer = this.currentQuestion.opciones[this.selectedAnswer];
         const correctAnswer = this.currentQuestion.opciones[this.currentQuestion.respuesta_correcta_index];
 
-        this.answeredQuestions.push({
-            question: this.currentQuestion.pregunta,
-            userAnswer: userAnswer,
-            correctAnswer: correctAnswer,
-            correct: true,
-            feedback: this.currentQuestion.feedback
-        });
-
         this.state = GAME_STATE.PAUSED_FEEDBACK;
         this.showFeedbackModal(true, userAnswer, correctAnswer);
         this.updateUI();
@@ -660,14 +636,6 @@ class Game {
         this.totalQuestionsAnswered++;
 
         const correctAnswer = this.currentQuestion.opciones[this.currentQuestion.respuesta_correcta_index];
-
-        this.answeredQuestions.push({
-            question: this.currentQuestion.pregunta,
-            userAnswer: "Tiempo agotado",
-            correctAnswer: correctAnswer,
-            correct: false,
-            feedback: this.currentQuestion.feedback
-        });
 
         this.state = GAME_STATE.PAUSED_FEEDBACK;
         this.showFeedbackModal(false, "Tiempo agotado", correctAnswer);
@@ -682,14 +650,6 @@ class Game {
 
         const userAnswer = this.selectedAnswer !== null ? this.currentQuestion.opciones[this.selectedAnswer] : "Sin respuesta";
         const correctAnswer = this.currentQuestion.opciones[this.currentQuestion.respuesta_correcta_index];
-
-        this.answeredQuestions.push({
-            question: this.currentQuestion.pregunta,
-            userAnswer: userAnswer,
-            correctAnswer: correctAnswer,
-            correct: false,
-            feedback: this.currentQuestion.feedback
-        });
 
         this.state = GAME_STATE.PAUSED_FEEDBACK;
         this.showFeedbackModal(false, userAnswer, correctAnswer);
@@ -732,12 +692,12 @@ class Game {
         const dt = deltaTime / 1000; // Convert to seconds
         // speedMult normalizes movement to 60fps equivalent
         const speedMult = deltaTime / 16.67;
-        this.distance += this.speed * speedMult;
         this.player.update(speedMult);
 
         if (this.phase === GAME_PHASE.OBSTACLE) {
             // Obstacle phase
             this.phaseTimer += dt;
+            this.distance += this.speed * speedMult;
 
             // Spawn obstacles randomly (reduced frequency)
             if (Math.random() < 0.01) { // 1% chance per frame
